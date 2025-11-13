@@ -1,0 +1,431 @@
+ FLUXO COMPLETO DO CODE REVIEW
+📝 FASE 1: PRÉ-REVIEW (Desenvolvedor)
+1.1 ✅ PREPARAÇÃO DO CÓDIGO
+Self-review realizado no próprio código
+
+Testes unitários implementados e passando localmente
+
+Cobertura de testes ≥ 80% para novas funcionalidades
+
+Build local executado com sucesso
+
+Conflitos de merge resolvidos com branch principal
+
+Rebase/merge realizado com develop/main
+
+1.2 ✅ PADRONIZAÇÃO BÁSICA
+Convenções de nomenclatura seguidas
+
+Formatação consistente (IDE format aplicado)
+
+Imports organizados e otimizados
+
+Code smells óbvios eliminados
+
+Comentários desnecessários removidos
+
+1.3 ✅ DOCUMENTAÇÃO DA PR
+Título descritivo incluindo ticket ID: [FRAUD-123] Implementa análise de velocidade
+
+Descrição detalhada com:
+
+O que foi feito e porquê
+
+Como testar (passo a passo)
+
+Screenshots (para mudanças de UI)
+
+Checklist de pré-requisitos incluído
+
+Links relacionados (designs, documentos, tickets)
+
+1.4 ✅ VALIDAÇÃO AUTOMÁTICA
+CI/CD pipeline passando
+
+Análise estática (SonarQube) sem issues críticas
+
+Testes de integração passando
+
+Scan de segurança limpo
+
+Build gerado com sucesso
+
+🔍 FASE 2: REVIEW TÉCNICO (Revisor)
+2.1 🏗️ ESTRUTURA E ORGANIZAÇÃO
+2.1.1 Um arquivo = uma classe pública
+
+2.1.2 Nome do arquivo = nome da classe
+
+2.1.3 Estrutura de pacotes seguindo Clean Architecture
+
+2.1.4 Ordem dos membros na classe respeitada:
+
+Constantes estáticas
+
+Campos estáticos
+
+Campos de instância (final primeiro)
+
+Construtores
+
+Métodos públicos
+
+Métodos protegidos
+
+Métodos privados
+
+Classes internas
+
+2.2 🏷️ NOMENCLATURA E CONVENÇÕES
+2.2.1 Nomes expressivos e sem abreviações obscuras
+
+2.2.2 Classes em PascalCase: FraudAnalysisService
+
+2.2.3 Métodos em camelCase: calculateRiskScore()
+
+2.2.4 Variáveis em camelCase: transactionAmount
+
+2.2.5 Constantes em UPPER_SNAKE_CASE: MAX_RETRY_COUNT
+
+2.2.6 Pacotes em lowercase: br.com.empresa.fraud.service
+
+2.2.7 Testes em snake_case: given_when_then
+
+2.2.8 Booleanos com prefixo: isValid(), hasPermission(), canExecute()
+
+2.3 📐 FORMATAÇÃO E ESTILO
+2.3.1 Indentação de 2 espaços (sem tabs)
+
+2.3.2 Linhas com máximo 100 caracteres
+
+2.3.3 Quebras de linha semânticas e lógicas
+
+2.3.4 Espaçamento vertical estratégico
+
+2.3.5 Chaves sempre usadas, mesmo para uma linha
+
+2.3.6 Imports explícitos (sem wildcards)
+
+2.3.7 Ordem de imports: estáticos → java → javax → org → com
+
+2.4 🧱 PRINCÍPIOS SOLID
+2.4.1 SRP - Classe tem única responsabilidade
+
+2.4.2 OCP - Aberta para extensão, fechada para modificação
+
+2.4.3 LSP - Subclasses substituíveis sem quebrar comportamento
+
+2.4.4 ISP - Interfaces segregadas e específicas
+
+2.4.5 DIP - Dependências invertidas (abstrações → implementações)
+
+2.5 🎯 PRINCÍPIOS ESSENCIAIS
+2.5.1 DRY - Sem duplicação de lógica ou conhecimento
+
+2.5.2 KISS - Solução mais simples para o problema
+
+2.5.3 YAGNI - Sem funcionalidades antecipadas desnecessárias
+
+2.5.4 Lei de Demeter - Sem encadeamento excessivo: a.getB().getC().doSomething()
+
+2.6 🎭 PRINCÍPIOS GRASP
+2.6.1 Alta Coesão - Classes focadas e responsabilidades relacionadas
+
+2.6.2 Baixo Acoplamento - Mínimas dependências entre módulos
+
+2.6.3 Creator - Criação com quem tem os dados necessários
+
+2.6.4 Information Expert - Responsabilidade com quem tem a informação
+
+2.7 🧹 CLEAN CODE
+2.7.1 Funções pequenas (< 20 linhas ideal)
+
+2.7.2 Funções com única responsabilidade
+
+2.7.3 Níveis de abstração consistentes por função
+
+2.7.4 Nomes que revelam intenção sem comentários
+
+2.7.5 Número limitado de parâmetros por função (< 4)
+
+2.7.6 Sem efeitos colaterais surpresa
+
+2.8 🎨 DESIGN PATTERNS
+2.8.1 Patterns aplicados apropriadamente ao problema
+
+2.8.2 Sem over-engineering ou complexidade desnecessária
+
+2.8.3 Uso consistente de patterns no projeto
+
+2.9 🔒 SEGURANÇA
+2.9.1 Dados sensíveis não logados
+
+2.9.2 Input validation adequada
+
+2.9.3 Prevenção de SQL Injection (PreparedStatement)
+
+2.9.4 Prevenção de XSS (escape output)
+
+2.9.5 CSRF protection habilitada
+
+2.9.6 Autenticação e autorização adequadas
+
+2.9.7 Secrets em variáveis de ambiente
+
+2.9.8 Headers de segurança (CSP, HSTS)
+
+2.10 🧪 TESTES
+2.10.1 Testes com @DisplayName descritivo
+
+2.10.2 Estrutura Given-When-Then clara
+
+2.10.3 Cobertura de casos normais e excepcionais
+
+2.10.4 Testes independentes e isolados
+
+2.10.5 Sem dependência de ordem de execução
+
+2.10.6 Setup e cleanup adequados
+
+2.10.7 Dados de teste apropriados (não produção)
+
+2.10.8 Testes de integração para APIs críticas
+
+2.11 ⚡ PERFORMANCE
+2.11.1 Consultas otimizadas (evita N+1, usa índices)
+
+2.11.2 Operações em lote para inserts/updates
+
+2.11.3 Cache aplicado onde apropriado
+
+2.11.4 Paginação implementada para listas grandes
+
+2.11.5 Timeouts configurados para operações I/O
+
+2.11.6 Recursos liberados adequadamente (connections, streams)
+
+2.12 🌐 ARQUITETURA E DESIGN
+2.12.1 APIs RESTful bem desenhadas
+
+2.12.2 Contratos de API consistentes
+
+2.12.3 Versionamento de API adequado
+
+2.12.4 Padrões de integração resiliente (retry, circuit breaker)
+
+2.12.5 Separação clara de responsabilidades por camada
+
+2.13 📊 MONITORAMENTO
+2.13.1 Logs estruturados (JSON)
+
+2.13.2 Correlation IDs para tracing
+
+2.13.3 Métricas de negócio instrumentadas
+
+2.13.4 Health checks implementados
+
+2.13.5 Níveis de log apropriados
+
+💬 FASE 3: FEEDBACK E COLABORAÇÃO
+3.1 🗣️ ESTILO DE FEEDBACK
+Feedback construtivo - foco no código, não na pessoa
+
+Comentários específicos - com sugestões acionáveis
+
+Tom profissional - cortês e respeitoso
+
+Perguntas em vez de acusações - "O que você acha de...?"
+
+Reconhecimento do bom trabalho - elogie acertos
+
+3.2 📝 TIPOS DE COMENTÁRIOS
+Must-fix - Bloqueadores para merge
+
+Should-fix - Importantes, mas não bloqueadores
+
+Could-fix - Sugestões de melhoria
+
+Nitpicks - Pequenos detalhes (marcar como opcional)
+
+3.3 ⏱️ TIMING E RESPONSIVIDADE
+Primeira revisão dentro de 24 horas
+
+Comentários claros e específicos
+
+Discussões técnicas resolvidas de forma colaborativa
+
+Follow-up após correções
+
+✅ FASE 4: PÓS-REVIEW E FINALIZAÇÃO
+4.1 🔄 PROCESSO DE APROVAÇÃO
+Todos os comentários Must-fix resolvidos
+
+Comentários Should-fix abordados ou justificados
+
+Approval de todos os revisores necessários
+
+CI/CD ainda passando após últimas mudanças
+
+4.2 🎯 CRITÉRIOS DE MÉTRICAS
+Complexidade ciclomática < 15 por método
+
+Cobertura de testes mantida ou melhorada
+
+Débito técnico não introduzido
+
+Performance não degradada
+
+4.3 📋 CHECKLIST FINAL PRÉ-MERGE
+Rebase com branch principal
+
+Squash commits se necessário (histórico limpo)
+
+Merge seguindo estratégia definida (squash/rebase)
+
+Build em produção bem-sucedido
+
+Documentação atualizada se necessário
+
+Rollback plan definido para mudanças críticas
+
+📊 FASE 5: PÓS-IMPLANTAÇÃO E MELHORIA CONTÍNUA
+5.1 📈 MONITORAMENTO PÓS-DEPLOY
+Métricas de negócio monitoradas
+
+Erros e exceções acompanhados
+
+Performance monitorada
+
+Logs verificados por anomalias
+
+5.2 🔄 RETROSPECTIVA E APRENDIZADO
+Retrospectiva do processo de review realizada
+
+Lições aprendidas documentadas
+
+Métricas de review analisadas:
+
+Tempo médio de review
+
+Taxa de aprovação na primeira revisão
+
+Bugs encontrados em produção pós-review
+
+Processo ajustado com base no aprendizado
+
+🚨 CHECKLIST RÁPIDO PARA REVISÕES URGENTES
+⚡ EM CASO DE URGÊNCIA (Ainda manter)
+Funcionalidade funciona conforme especificado
+
+Sem regressões em funcionalidades existentes
+
+Testes críticos implementados e passando
+
+Segurança básica garantida
+
+Sem bugs críticos conhecidos
+
+Rollback plan definido e testado
+
+🎯 RESUMO DAS REGRAS POR CATEGORIA
+🏗️ ESTRUTURA (1.1, 2.1)
+Um arquivo = uma classe pública
+
+Pacotes por domínio, não tecnologia
+
+Ordem lógica de membros na classe
+
+🏷️ NOMENCLATURA (2.2)
+Nomes expressivos sem abreviações
+
+Convenções consistentes por tipo
+
+Clareza acima de brevidade
+
+📐 FORMATAÇÃO (2.3)
+2 espaços, linhas ≤ 100 chars
+
+Quebras semânticas, espaçamento lógico
+
+Imports explícitos e organizados
+
+🧱 SOLID (2.4)
+SRP: Uma razão para mudar
+
+OCP: Estende sem modificar
+
+LSP: Substitutos comportam-se igual
+
+ISP: Interfaces específicas
+
+DIP: Dependa de abstrações
+
+🎯 PRINCÍPIOS (2.5, 2.6)
+DRY: Conhecimento único
+
+KISS: Simplicidade como virtude
+
+YAGNI: Implemente apenas necessário
+
+Alta coesão, baixo acoplamento
+
+🧹 CLEAN CODE (2.7)
+Funções pequenas e focadas
+
+Nomes que revelam intenção
+
+Abstração consistente
+
+🔒 SEGURANÇA (2.9)
+Dados sensíveis protegidos
+
+Input validation rigorosa
+
+Vulnerabilidades comuns prevenidas
+
+🧪 TESTES (2.10)
+Cobertura adequada
+
+Nomes descritivos (given_when_then)
+
+Independentes e maintainable
+
+⚡ PERFORMANCE (2.11)
+Consultas otimizadas
+
+Operações em lote
+
+Cache estratégico
+
+💬 PROCESSO (3.x, 4.x)
+Feedback construtivo
+
+Timing adequado
+
+Aprovações completas antes do merge
+
+📋 CHECKLIST EXECUTIVO - 10 PONTOS CRÍTICOS
+Para revisões rápidas, focar nestes 10 pontos essenciais:
+
+Funcionalidade - Resolve o problema especificado?
+
+Testes - Cobertura adequada e testes passando?
+
+Segurança - Dados sensíveis protegidos e input validado?
+
+Performance - Sem degradação ou bottlenecks óbvios?
+
+Legibilidade - Código claro e bem estruturado?
+
+Manutenibilidade - Fácil de entender e modificar?
+
+Reuso - Sem duplicação desnecessária?
+
+Integração - Compatível com sistema existente?
+
+Documentação - Comentários e PR bem documentados?
+
+Deploy - Rollback plan definido e CI passando?
+
+Este checklist completo cobre todo o ciclo de vida do code review, desde a preparação do código até o pós-deploy e melhoria contínua. Use-o como referência para garantir revisões consistentes e de alta qualidade em sua empresa.
+
